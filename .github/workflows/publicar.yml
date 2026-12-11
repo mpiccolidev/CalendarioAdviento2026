@@ -1,0 +1,52 @@
+name: Publicar calendario
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * 12 *'
+    - cron: '0 3 29-30 11 *'
+    - cron: '0 3 1-7 1 *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: calendario-pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar solo las páginas públicas habilitadas
+        shell: bash
+        run: |
+          mkdir -p public/dia
+          cp calendario.js vigencia.js public/
+          python3 - <<'PY'
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          import re
+          import shutil
+          hoy = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).date().isoformat()
+          portada = Path("index.html").read_text()
+          if "2026-11-29" <= hoy <= "2027-01-06":
+              for pagina in Path("dia").glob("????-??-??.html"):
+                  if "2026-11-29" <= pagina.stem <= hoy:
+                      shutil.copyfile(pagina, Path("public/dia") / pagina.name)
+          else:
+              aviso = "El calendario terminó el 6 de enero." if hoy > "2027-01-06" else "La primera ventana se abre el 29 de noviembre."
+              portada = re.sub(r"<main>.*?</main>", "<main><p>"+aviso+"</p></main>", portada, flags=re.S)
+          Path("public/index.html").write_text(portada)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Publicar
+        id: publicar
+        uses: actions/deploy-pages@v4

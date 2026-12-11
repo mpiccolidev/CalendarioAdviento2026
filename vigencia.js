@@ -16,7 +16,7 @@ function refresh(){
 }
 async function sync(){
   try{
-    const url=new URL('index.html',location.href);
+    const url=new URL('./index.html',import.meta.url);
     url.searchParams.set('sync',crypto.randomUUID());
     const response=await fetch(url,{method:'HEAD',cache:'no-store'});
     const stamp=Date.parse(response.headers.get('Date'));

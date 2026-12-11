@@ -2,29 +2,4 @@
 <html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Un ratito de luz · Adviento 2026</title>
 <style>
 *{box-sizing:border-box}body{--paper:#e8e1fa;--ink:#271344;--line:#ad9ac4;margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}body[data-color=rosa]{--paper:#fbe1e8;--ink:#51233b;--line:#c99aad}body[data-color=blanco]{--paper:#fffdf7;--ink:#3c3327;--line:#c6baa4}main{max-width:46rem;margin:auto;padding:1.5rem clamp(1.25rem,5vw,4rem) 5rem}header,footer{padding:1rem 0;border-bottom:1px solid var(--line)}header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}header b{font:italic 1.4rem Georgia,serif}article{margin:4rem 0 3rem}h1{font:normal clamp(3.3rem,10vw,6rem)/.99 Georgia,serif;letter-spacing:-.055em;margin:1rem 0 2rem}#reflection,blockquote{font:normal 1.4rem/1.55 Georgia,serif}blockquote{border-left:2px solid var(--line);margin:2rem 0;padding-left:1rem}a{color:inherit;text-underline-offset:.24em}summary{cursor:pointer;padding:.8rem 0;font-weight:600}nav a{display:block;padding:.65rem 0;border-bottom:1px solid var(--line)}nav a[aria-current]{font-weight:bold}small,time{font-variant-numeric:tabular-nums}footer{border:0}a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-</style><main><header><b>Un ratito de luz</b><small>2026 — 2027</small></header><article><time></time><h1></h1><p id="reflection"></p><blockquote hidden></blockquote><a id="source"></a></article><details><summary>Volver a una ventana anterior</summary><nav aria-label="Ventanas disponibles"></nav></details><footer><small>Del primer domingo de Adviento a la Epifanía · Hora argentina</small></footer></main>
-<script type="module">
-import {calendarState} from './calendario.js';
-import {lecturas,fuentes} from './lecturas.js';
-const $ = s => document.querySelector(s);
-const formato = new Intl.DateTimeFormat('es-AR',{day:'numeric',month:'long',timeZone:'UTC'});
-const fecha = d => formato.format(new Date(d+'T12:00:00Z'));
-let previous;
-function render(){
- const {today,days,color}=calendarState();
- const key=[today,color,location.hash].join('/');
- if(key===previous)return;
- previous=key;
- document.body.dataset.color=color;
- const d=days.includes(location.hash.slice(1))?location.hash.slice(1):days.at(-1);
- $('details').hidden=days.length<2;
- if(!d){$('h1').textContent='Nos encontramos el 29 de noviembre';$('#reflection').textContent='Ese domingo se abre la primera ventana.';$('#source').hidden=true;return}
- const [title,body,id]=lecturas[days.indexOf(d)];
- $('time').dateTime=d;$('time').textContent=fecha(d);$('h1').textContent=title;$('#reflection').textContent=body;
- const [label,url]=fuentes[id];$('#source').hidden=false;$('#source').textContent='Para seguir leyendo · '+label;$('#source').href=url;
- const quote=$('blockquote');quote.hidden=d!=='2026-12-05'&&d!=='2026-12-13';
- quote.textContent=d==='2026-12-05'?'«La confianza, y nada más que la confianza, puede conducirnos al Amor». — Santa Teresa del Niño Jesús, citada en C’est la confiance, 1.':'«La alegría es misionera». — Francisco, vigilia de Lisboa.';
- $('nav').replaceChildren(...days.slice().reverse().map((date,i)=>{const a=document.createElement('a');a.href='#'+date;a.textContent=fecha(date)+' · '+lecturas[days.length-1-i][0];if(date===d)a.setAttribute('aria-current','page');return a}));
-}
-addEventListener('hashchange',()=>{render();$('details').open=false;scrollTo(0,0)});document.addEventListener('visibilitychange',render);setInterval(render,1000);render();
-</script></html>
+</style><main><header><b>Un ratito de luz</b><small>2026 — 2027</small></header><!--CONTENIDO--><p>La edición está en preparación.</p><!--FIN--></main></html>

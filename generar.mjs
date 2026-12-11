@@ -13,7 +13,7 @@ export function render(template, entries, now) {
     return '<details id="d'+day+'" '+(day===available.at(-1)?'open':'')+'><summary>'+dateLabel(day)+' · '+escape(title)+'</summary><article><img style="width:100%;height:auto" src="'+image+'" alt="'+escape(alt)+'"><p id="r-'+day+'">'+escape(reflection)+'</p><blockquote>'+escape(saint)+'<br><small>'+escape(attribution)+'</small></blockquote><h2>De la escuela</h2><p>'+escape(school)+'</p><h2>Para seguir leyendo</h2><p>'+escape(teaching)+'</p><a href="'+escape(source)+'">Leer la fuente</a></article></details>';
   }).join('');
   const status = today > '2027-01-06' ? 'El calendario terminó el 6 de enero.' : today < '2026-11-29' ? 'La primera ventana se abre el 29 de noviembre.' : 'La edición está en preparación.';
-  return template.replace('<main>','<body data-color="'+color+'"><main>').replace(/<!--CONTENIDO-->[\s\S]*?<!--FIN-->/,items || '<p>'+status+'</p>').replace('</main>', '</main><script type="module" src="./vigencia.js"></script>');
+  return template.replace('data-color="violeta"', 'data-color="'+color+'"').replace(/<!--CONTENIDO-->[\s\S]*?<!--FIN-->/,items || '<p>'+status+'</p>');
 }
 
 if (process.argv[1] && import.meta.url === (await import('node:url')).pathToFileURL(process.argv[1]).href) {

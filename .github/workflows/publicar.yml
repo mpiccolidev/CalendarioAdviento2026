@@ -15,11 +15,8 @@ concurrency:
   group: calendario-pages
   cancel-in-progress: false
 jobs:
-  publicar:
+  preparar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.publicar.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Preparar solo las páginas públicas habilitadas
@@ -50,6 +47,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+          name: calendario-${{ github.run_id }}-${{ github.run_attempt }}
+  publicar:
+    needs: preparar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
       - name: Publicar
         id: publicar
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: calendario-${{ github.run_id }}-${{ github.run_attempt }}

@@ -6,8 +6,12 @@ function refresh(){
   const {today,color}=calendarState(new Date(anchor+performance.now()-started));
   document.body.dataset.color=color;
   if(today>'2027-01-06'){
-    document.querySelectorAll('details').forEach(el=>el.remove());
-    if(!document.querySelector('main > p')) document.querySelector('main').insertAdjacentHTML('beforeend','<p>El calendario terminó el 6 de enero.</p>');
+    const main=document.querySelector('main');
+    if(main.dataset.closed)return;
+    const message=document.createElement('p');
+    message.textContent='El calendario terminó el 6 de enero.';
+    main.replaceChildren(message);
+    main.dataset.closed='true';
   }
 }
 async function sync(){

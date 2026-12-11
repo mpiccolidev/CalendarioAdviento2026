@@ -25,7 +25,7 @@ jobs:
       - name: Preparar solo las páginas públicas habilitadas
         shell: bash
         run: |
-          mkdir -p public/dia
+          mkdir -p public/dia public/arte
           cp calendario.js vigencia.js public/
           python3 - <<'PY'
           from datetime import datetime
@@ -39,6 +39,9 @@ jobs:
               for pagina in Path("dia").glob("????-??-??.html"):
                   if "2026-11-29" <= pagina.stem <= hoy:
                       shutil.copyfile(pagina, Path("public/dia") / pagina.name)
+                      imagen = Path("arte") / (pagina.stem + ".webp")
+                      if imagen.is_file():
+                          shutil.copyfile(imagen, Path("public/arte") / imagen.name)
           else:
               aviso = "El calendario terminó el 6 de enero." if hoy > "2027-01-06" else "La primera ventana se abre el 29 de noviembre."
               portada = re.sub(r"<main>.*?</main>", "<main><p>"+aviso+"</p></main>", portada, flags=re.S)
